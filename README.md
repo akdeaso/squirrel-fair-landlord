@@ -51,7 +51,9 @@ cat /tmp/dog-text-out/entry.txt
 keys and the told squirrel) and `TURN` (the rent and the defense),
 joins them in `render()`, and validates the combined string before
 writing: length within the 1-160 character gate, a single line, no
-tabs, plain ASCII, no leading or trailing whitespace, and no double
-spaces. The file is written atomically via a temporary file in the
-same directory followed by a rename, so a reader never sees a
+tabs, plain ASCII, no leading or trailing whitespace, no double
+spaces, a counted exchanged thing (a digit: the 2 peanuts a day),
+and a closing full stop. The file is written atomically via a
+temporary file in the same directory followed by a rename, so a
+reader never sees a
 half-written entry.

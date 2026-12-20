@@ -5,7 +5,9 @@ The entry is the dog's own text message: a confession (the buried car
 keys, the hydrangea), a betrayal (the squirrel was told), and the turn
 (the squirrel now charges rent, and the dog defends him as a fair
 landlord). The program validates the line against the competition gate
-(1-160 characters, one line, plain ASCII, no tabs) before writing it
+(1-160 characters, one line, plain ASCII, no tabs) and against the two
+structural rules the line is built on -- a counted, exchanged thing
+(the rent in peanuts) and a closed final sentence -- before writing it
 atomically to the output directory.
 """
 
@@ -61,6 +63,16 @@ def validate(text):
 
     if "  " in text:
         problems.append("entry must not contain double spaces")
+
+    # Structural rules from the revision pass: the turn only lands if
+    # the exchanged thing is counted (2 peanuts a day, not "some
+    # peanuts"), and the text must close its final sentence rather
+    # than trail off, so a future edit cannot quietly soften either.
+    if not any(char.isdigit() for char in text):
+        problems.append("entry must count the exchanged thing (a digit)")
+
+    if not text.endswith("."):
+        problems.append("entry must end with a full stop")
 
     return problems
 
